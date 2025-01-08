@@ -1,24 +1,38 @@
-import { TestWindow } from '@stencil/core/testing';
+import { newSpecPage } from '@stencil/core/testing';
 import { BpQRCode } from './qr-code';
 
 describe('qr-code', () => {
-  it('should build', () => {
+  it('builds', () => {
     expect(new BpQRCode()).toBeTruthy();
   });
-
-  describe('rendering', () => {
-    let element: HTMLQrCodeElement;
-    let testWindow: TestWindow;
-    beforeEach(async () => {
-      testWindow = new TestWindow();
-      element = await testWindow.load({
-        components: [BpQRCode],
-        html: '<qr-code></qr-code>',
-      });
+  
+  it('renders without slotted content', async () => {
+    const { body } = await newSpecPage({
+      components: [BpQRCode],
+      html: '<qr-code></qr-code>',
     });
+    expect(body.querySelector('qr-code')).not.toBeNull();
+    expect(body.querySelector('qr-code').shadowRoot.querySelector('slot')).not.toBeNull();
+    expect(body.querySelector('[slot="icon"]')).toBeNull();
+  });
 
-    it('should work without parameters', () => {
-      expect(element.textContent.trim()).toEqual('TODO');
+  it('renders with slotted content', async () => {
+    const { body } = await newSpecPage({
+      components: [BpQRCode],
+      html: '<qr-code><div slot="icon">Icon</div></qr-code>',
     });
+    expect(body.querySelector('qr-code')).not.toBeNull();
+    expect(body.querySelector('qr-code').shadowRoot.querySelector('slot')).not.toBeNull();
+    expect(body.querySelector('[slot="icon"]')).not.toBeNull();
+    expect(body.querySelector('[slot="icon"]').textContent).toBe('Icon');
+  });
+
+  it('has correct module count', async () => {
+    const { body } = await newSpecPage({
+      components: [BpQRCode],
+      html: '<qr-code contents="1234567890"></qr-code>',
+    });
+    expect(body.querySelector('qr-code')).not.toBeNull();
+    expect(await body.querySelector('qr-code').getModuleCount()).toBe(25);
   });
 });

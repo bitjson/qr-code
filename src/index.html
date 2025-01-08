@@ -11,9 +11,13 @@
     <!-- <script src="https://unpkg.com/web-animations-js@2.3.1/web-animations.min.js"></script> -->
 
     <!-- Development mode -->
-    <script src="/build/qr-code.js"></script>
+    <script type="module" src="/build/qr-code.esm.js"></script>
+    <script nomodule src="/build/qr-code.js"></script>
+
     <!-- Test production build on local filesystem -->
-    <!-- <script src="../dist/qr-code.js"></script> -->
+    <!-- <script type="module" src="../dist/qr-code/qr-code.esm.js"></script> -->
+    <!-- <script src="../dist/qr-code/qr-code.js"></script> -->
+
     <!-- Test with latest release -->
     <!-- <script src="https://unpkg.com/@bitjson/qr-code@1.0.2/dist/qr-code.js"></script> -->
   </head>
